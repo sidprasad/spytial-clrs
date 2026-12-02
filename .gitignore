@@ -34,6 +34,9 @@ venv/
 env/
 ENV/
 .venv
+.venv-*/
+.model-cache/
+.vision-cache/
 
 # VS Code
 .vscode/
@@ -53,7 +56,7 @@ _output/
 dist/
 *.json
 results/
-# Local evaluation datasets and generated visualization captures
-static-images/
-src/clrs-figures/
-spytial_visualization.html
+
+# Local eval experiments live outside this repository.
+/static-images/eval/*
+!/static-images/eval/README.md
