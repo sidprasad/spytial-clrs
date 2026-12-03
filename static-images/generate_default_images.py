@@ -268,7 +268,9 @@ def create_driver(download_dir: Path, chrome_binary: Path):
     return driver
 
 
-def export_png(driver: Any, html_path: Path, output_path: Path, download_dir: Path) -> None:
+def export_png(
+    driver: Any, html_path: Path, output_path: Path, download_dir: Path, *, fit_content: bool = False
+) -> None:
     for path in download_dir.iterdir():
         if path.is_file():
             path.unlink()
@@ -298,13 +300,28 @@ def export_png(driver: Any, html_path: Path, output_path: Path, download_dir: Pa
 
     time.sleep(0.5)
 
-    result = driver.execute_async_script(
-        "const done = arguments[arguments.length - 1];"
-        "const graph = document.getElementById('graph-container');"
-        "Promise.resolve(graph.takeScreenshot())"
-        ".then(() => done('ok'))"
-        ".catch((error) => done('error: ' + String(error)));"
-    )
+    result = driver.execute_async_script("""
+        const [fitContent, done] = arguments;
+        const graph = document.getElementById('graph-container');
+        async function capture() {
+          if (fitContent) {
+            // Frame and snapshot together so a pending zoom cannot move the diagram between them.
+            const svg = graph.shadowRoot.querySelector('#svg');
+            const diagram = svg.querySelector('g.zoomable');
+            const {x, y, width, height} = diagram.getBBox();
+            if (!(width > 0 && height > 0)) throw new Error('Empty diagram bounds');
+            const margin = Math.max(12, 0.04 * Math.min(width, height));
+            // Spytial exports at 3x, giving large diagrams up to 7200 pixels on the longer side.
+            const scale = Math.min(1, 2400 / (Math.max(width, height) + 2 * margin));
+            const w = Math.ceil((width + 2 * margin) * scale);
+            const h = Math.ceil((height + 2 * margin) * scale);
+            svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+            diagram.setAttribute('transform', `scale(${scale}) translate(${margin - x}, ${margin - y})`);
+          }
+          await graph.takeScreenshot();
+        }
+        capture().then(() => done('ok')).catch(error => done('error: ' + error));
+    """, fit_content)
     if result != "ok":
         raise RuntimeError(f"{output_path.name}: screenshot failed: {result}")
 
@@ -390,6 +407,7 @@ def main() -> None:
                     html_path,
                     STATIC_IMAGES_DIR / target.output_for(image_set),
                     download_dir,
+                    fit_content=image_set == "annotated",
                 )
         finally:
             driver.quit()
