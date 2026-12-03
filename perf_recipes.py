@@ -37,11 +37,10 @@ def build(size):
         "timeout": 500,
         "build": '''
 def build(size):
-    ht = HashTableChaining(m=size)
-    keys = random.sample(range(1, 1000), size)
-    for key in keys:
-        node = Node(key=key, val=f"value_{key}")
-        ht.insert(node)
+    # The numeric suffix preserves the original integer workload's collisions.
+    ht = HashTableChaining(m=size, hash_fn=lambda key: int(key[1:]))
+    for number in random.sample(range(1, 1000), size):
+        ht.insert(Node(f"k{number}"))
     return ht
 ''',
     },
