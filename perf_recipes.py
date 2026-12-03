@@ -192,10 +192,10 @@ def build(size):
     values = random.sample(range(1, 1000), size)
     nodes = [H.insert(val) for val in values]
     if size > 2:
-        H.extract_min()
-        for i in range(min(3, len(nodes) - 1)):
-            if nodes[i].key > 10:
-                H.decrease_key(nodes[i], nodes[i].key - 5)
+        removed = H.extract_min()
+        for node in nodes[:3]:
+            if node is not removed and node.key > 10:
+                H.decrease_key(node, node.key - 5)
     return H
 ''',
     },
