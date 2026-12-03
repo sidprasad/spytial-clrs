@@ -1,1 +1,1 @@
-spytial-diagramming==1.15.1
+spytial-diagramming==1.15.2
