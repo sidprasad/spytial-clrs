@@ -57,6 +57,8 @@ TARGETS = (
     Target("binarytree", "trees.ipynb", 0, "binarytree/binarytree-spytial-default.png"),
     Target("disjoint-set", "disjoint-sets.ipynb", 0, "disjoint-set/disjoint-set-spytial-default.png"),
     Target("unweighted-graph", "graphs.ipynb", 0, "unweighted-graph/unweighted-graph-spytial-default.png"),
+    Target("topo-sort", "graphs.ipynb", 6, "topo-sort/topo-sort-spytial-default.png"),
+    Target("weighted-graph", "graphs.ipynb", 7, "weighted-graph/weighted-graph-spytial-default.png"),
     Target("mst", "graphs.ipynb", 3, "mst/mst-spytial-default.png"),
     Target("scc", "graphs.ipynb", 2, "scc/scc-spytial-default.png"),
     Target("directhash", "hash-tables.ipynb", 0, "directhash/directhash-spytial-default.png"),
