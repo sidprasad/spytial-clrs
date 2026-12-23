@@ -22,7 +22,7 @@ Perf targets:
     doubly_linked_list, circular_doubly_linked_list, unweighted_graph_adjmatrix,
     weighted_graph, mst_graph, scc_graph, topo_sort_dag, memoization_matrix,
     disjoint_set, max_heap, fibonacci_heap, array_stack, array_queue,
-    huffmantree, bstree, rbtree, ostree, btree, vebtree, intervaltree
+    huffmantree, binarytree, bstree, rbtree, ostree, btree, vebtree, intervaltree
 
 Examples:
   docker run -p 8888:8888 spytial-clrs

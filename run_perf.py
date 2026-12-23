@@ -57,6 +57,7 @@ STRUCTURE_TO_NOTEBOOK = {
     "array_stack":                  "stacksqueues.ipynb",
     "array_queue":                  "stacksqueues.ipynb",
     "huffmantree":                  "huffman.ipynb",
+    "binarytree":                   "trees.ipynb",
     "bstree":                       "trees.ipynb",
     "rbtree":                       "trees.ipynb",
     "ostree":                       "trees.ipynb",

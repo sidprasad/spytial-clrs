@@ -240,6 +240,24 @@ def build(size):
     },
 
     # ── trees.ipynb ──────────────────────────────────────────────────────────
+    "binarytree": {
+        "timeout": None,
+        "build": '''
+def build(size):
+    keys = random.sample(range(1, 1000), size)
+
+    def subtree(count):
+        if count == 0:
+            return None
+        # Split the remaining nodes independently of their keys.
+        left_size = random.randrange(count)
+        left = subtree(left_size)
+        right = subtree(count - 1 - left_size)
+        return BinaryNode(keys.pop(), left, right)
+
+    return BinaryTree(subtree(size))
+''',
+    },
     "bstree": {
         "timeout": None,
         "build": '''
